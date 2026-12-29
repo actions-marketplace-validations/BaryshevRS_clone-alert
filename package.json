@@ -1,6 +1,6 @@
 {
   "name": "clone-alert",
-  "version": "1.1.5",
+  "version": "2.2.1",
   "description": "PMD CPD-compatible copy-paste detector that finds duplicate code in TypeScript, JavaScript, JSX/TSX, Vue, Svelte and Angular.",
   "license": "MIT",
   "type": "commonjs",
@@ -74,7 +74,7 @@
     "compare:pmd": "pnpm run build && node scripts/compare-pmd-cpd.mjs",
     "lint": "pnpm run check:fix && pnpm run lint:stopslop && pnpm run check-types",
     "lint:stopslop": "stopslop . --baseline .stopslop-baseline.json",
-    "pack:dry-run": "pnpm pack --dry-run",
+    "pack:dry-run": "npm pack --dry-run --ignore-scripts",
     "prepare": "simple-git-hooks",
     "prepack": "pnpm run build",
     "prepublishOnly": "pnpm run check && pnpm run lint:stopslop && pnpm run check-types && pnpm test",
@@ -85,18 +85,84 @@
     "release": "pnpm publish"
   },
   "simple-git-hooks": {
-    "commit-msg": "pnpm exec commitlint --edit \"$1\""
-  },
-  "dependencies": {
-    "typescript": "^6.0.3"
+    "commit-msg": "pnpm exec commitlint --edit \"$1\"",
+    "pre-push": "pnpm run prepublishOnly"
   },
   "peerDependencies": {
     "@angular/compiler": ">=17.0.0",
+    "@ast-grep/lang-bash": "^0.0.9",
+    "@ast-grep/lang-c": "^0.0.7",
+    "@ast-grep/lang-cpp": "^0.0.7",
+    "@ast-grep/lang-csharp": "^0.0.7",
+    "@ast-grep/lang-elixir": "^0.0.8",
+    "@ast-grep/lang-go": "^0.0.7",
+    "@ast-grep/lang-java": "^0.0.8",
+    "@ast-grep/lang-kotlin": "^0.0.8",
+    "@ast-grep/lang-lua": "^0.0.8",
+    "@ast-grep/lang-php": "^0.0.8",
+    "@ast-grep/lang-python": "^0.0.7",
+    "@ast-grep/lang-ruby": "^0.0.8",
+    "@ast-grep/lang-rust": "^0.0.8",
+    "@ast-grep/lang-sql": "^0.0.9",
+    "@ast-grep/lang-swift": "^0.0.9",
+    "@ast-grep/lang-yaml": "^0.0.7",
+    "@ast-grep/napi": "^0.51.4",
     "@vue/compiler-sfc": ">=3.0.0",
     "svelte": ">=3.0.0"
   },
   "peerDependenciesMeta": {
     "@angular/compiler": {
+      "optional": true
+    },
+    "@ast-grep/lang-bash": {
+      "optional": true
+    },
+    "@ast-grep/lang-c": {
+      "optional": true
+    },
+    "@ast-grep/lang-cpp": {
+      "optional": true
+    },
+    "@ast-grep/lang-csharp": {
+      "optional": true
+    },
+    "@ast-grep/lang-elixir": {
+      "optional": true
+    },
+    "@ast-grep/lang-go": {
+      "optional": true
+    },
+    "@ast-grep/lang-java": {
+      "optional": true
+    },
+    "@ast-grep/lang-kotlin": {
+      "optional": true
+    },
+    "@ast-grep/lang-lua": {
+      "optional": true
+    },
+    "@ast-grep/lang-php": {
+      "optional": true
+    },
+    "@ast-grep/lang-python": {
+      "optional": true
+    },
+    "@ast-grep/lang-ruby": {
+      "optional": true
+    },
+    "@ast-grep/lang-rust": {
+      "optional": true
+    },
+    "@ast-grep/lang-sql": {
+      "optional": true
+    },
+    "@ast-grep/lang-swift": {
+      "optional": true
+    },
+    "@ast-grep/lang-yaml": {
+      "optional": true
+    },
+    "@ast-grep/napi": {
       "optional": true
     },
     "@vue/compiler-sfc": {
@@ -113,12 +179,15 @@
     "@commitlint/config-conventional": "^21.1.0",
     "@types/node": "^26.0.1",
     "@vue/compiler-sfc": "^3.5.38",
-    "stopslop": "^1.0.0",
     "simple-git-hooks": "^2.13.1",
+    "stopslop": "^1.0.0",
     "svelte": "^5.56.3",
-    "vitest": "^4.1.6"
+    "vitest": "^5.0.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "typescript": "7.1.2"
   }
 }

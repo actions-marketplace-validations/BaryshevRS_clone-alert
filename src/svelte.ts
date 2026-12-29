@@ -14,7 +14,6 @@
  *
  * @packageDocumentation
  */
-import * as ts from 'typescript';
 import { type RawToken, S } from './core';
 import { moduleResolveDirs, optional, remap, type TokenizeOptions, tokenizeTypeScript } from './tokenizers';
 
@@ -76,7 +75,7 @@ export function tokenizeSvelte(filePath: string, source: string, options: Tokeni
         const code = source.slice(node.start, node.end);
         if (!code) return;
         const { line, col } = at(node.start);
-        for (const t of tokenizeTypeScript(filePath, code, options, ts.ScriptKind.TS)) {
+        for (const t of tokenizeTypeScript(filePath, code, options)) {
             out.push(remap(t, line, col));
         }
     };
@@ -87,7 +86,7 @@ export function tokenizeSvelte(filePath: string, source: string, options: Tokeni
         const start = part.content.start as number;
         const end = part.content.end as number;
         const { line, col } = at(start);
-        for (const t of tokenizeTypeScript(filePath, source.slice(start, end), options, ts.ScriptKind.TS)) {
+        for (const t of tokenizeTypeScript(filePath, source.slice(start, end), options)) {
             out.push(remap(t, line, col));
         }
         out.push({ image: '', line, column: col, barrier: true });
